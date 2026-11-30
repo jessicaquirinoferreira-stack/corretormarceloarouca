@@ -1,0 +1,6 @@
+{
+  "name": "Marcelo Arouca | Corretor Imobiliário",
+  "description": "Site institucional e vitrine imobiliária de alto padrão de Marcelo Arouca (@corretormarceloarouca) — Coordenador imobiliário na Swell, especialista em Minha Casa Minha Vida e consórcio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

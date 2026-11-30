@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public institutional settings and visual identity for Marcelo Arouca Corretor Imobiliário.",
+      "type": "object",
+      "properties": {
+        "brokerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "brokerTitle": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "username": { "type": "string", "maxLength": 80 },
+        "roleTitle": { "type": "string", "maxLength": 140 },
+        "specialty": { "type": "string", "maxLength": 180 },
+        "headline": { "type": "string", "minLength": 4, "maxLength": 180 },
+        "subheadline": { "type": "string", "maxLength": 360 },
+        "bio": { "type": "string", "maxLength": 1600 },
+        "whatsapp": { "type": "string", "minLength": 8, "maxLength": 24, "pattern": "^[0-9+\\-\\s()]+$" },
+        "whatsappDisplay": { "type": "string", "maxLength": 40 },
+        "instagramUrl": { "type": "string", "maxLength": 240 },
+        "creci": { "type": "string", "maxLength": 60 },
+        "email": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "portraitImageUrl": { "type": "string", "maxLength": 500 },
+        "regionImageUrl": { "type": "string", "maxLength": 500 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "sectionOrder": { "type": "array", "description": "Ordered list of home section keys (max 14)." },
+        "hiddenSections": { "type": "array", "description": "Hidden home section keys (max 14)." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brokerName", "brokerTitle", "headline", "whatsapp", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate development or unit displayed in the public showcase.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 6000 },
+        "neighborhood": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "state": { "type": "string", "maxLength": 40 },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["MCMV", "Lançamento", "Consórcio", "Pronto", "Alto Padrão"] },
+        "propertyType": { "type": "string", "enum": ["Apartamento", "Casa", "Cobertura", "Terreno", "Comercial"] },
+        "status": { "type": "string", "enum": ["Lançamento", "Em Obras", "Pronto para Morar", "Oportunidade", "Vendido"] },
+        "areaSqm": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "suites": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "parkingSpaces": { "type": "number" },
+        "coverImage": { "type": "string", "maxLength": 600 },
+        "gallery": { "type": "array" },
+        "floorPlans": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 400 },
+        "features": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "description", "neighborhood", "city", "price", "category", "propertyType", "status", "areaSqm", "bedrooms", "published", "createdAt", "updatedAt"]
+    },
+    "LandingPage": {
+      "title": "LandingPage",
+      "description": "Campaign landing page created from the admin generator.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 260 },
+        "template": { "type": "string", "enum": ["Luxo", "Moderno", "Lançamento", "Familiar", "Investimento", "Comercial"] },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "heroImage": { "type": "string", "maxLength": 600 },
+        "headline": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "subheadline": { "type": "string", "maxLength": 500 },
+        "ctaText": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "benefits": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "published": { "type": "boolean" },
+        "visitsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "template", "headline", "ctaText", "published", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Captured prospective buyer lead with LGPD consent.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "whatsapp": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "interest": { "type": "string", "enum": ["Minha Casa Minha Vida", "Consórcio Imobiliário", "Lançamento", "Visita ao Imóvel", "Consultoria Geral"] },
+        "budgetRange": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "source": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "lgpdConsent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Novo", "Em Atendimento", "Qualificado", "Agendado", "Convertido", "Arquivado"] },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "whatsapp", "interest", "source", "lgpdConsent", "status", "createdAt", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial displayed on the public website.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roleOrContext": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "propertyCategory": { "type": "string", "maxLength": 80 },
+        "quote": { "type": "string", "minLength": 10, "maxLength": 800 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "roleOrContext", "quote", "published", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator record for RBAC checks.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "mustChangePassword": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Institutional site identity and section configuration (document ID: main)."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Real estate developments and properties managed by Marcelo Arouca."
+    },
+    "/landingPages/{lpId}": {
+      "schema": { "$ref": "#/entities/LandingPage" },
+      "description": "Custom marketing landing pages generated from the admin tool."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Private client inquiries captured via forms. Restricted exclusively to administrators."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Client testimonials published on the institutional website."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry for RBAC access verification."
+    }
+  }
+}
